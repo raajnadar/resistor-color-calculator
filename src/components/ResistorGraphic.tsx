@@ -4,12 +4,7 @@ import { useTheme } from '@mui/material/styles'
 import { swatchFor } from '../list/Swatches'
 
 type Props = {
-	color: {
-		first: string
-		second: string
-		third: string
-		fourth: string
-	}
+	bands: { name: string; value: string }[]
 	onBandClick: (name: string) => void
 }
 
@@ -20,19 +15,15 @@ const BODY_X = 90
 const BODY_W = 240
 const BODY_Y = 34
 const BODY_H = 72
-const BAND_W = 22
-
-// Left-to-right band placement, mirroring a real 4-band resistor: the three value
-// bands cluster toward the left lead, then a wide gap sets the tolerance band apart.
-const BANDS = [
-	{ name: 'first', x: BODY_X + 22 },
-	{ name: 'second', x: BODY_X + 56 },
-	{ name: 'third', x: BODY_X + 90 },
-	{ name: 'fourth', x: BODY_X + BODY_W - 40 }
-] as const
+// Position the significant digits together and leave a gap before tolerance.
+const BAND_OFFSETS: Record<number, number[]> = {
+	4: [22, 56, 90, 200],
+	5: [22, 56, 90, 124, 190],
+	6: [22, 54, 86, 118, 163, 198]
+}
 
 export default function ResistorGraphic(props: Props) {
-	const { color, onBandClick } = props
+	const { bands, onBandClick } = props
 	const theme = useTheme()
 	const dark = theme.palette.mode === 'dark'
 
@@ -52,7 +43,7 @@ export default function ResistorGraphic(props: Props) {
 			<svg
 				viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
 				role="img"
-				aria-label={`Four band resistor with bands ${color.first}, ${color.second}, ${color.third} and tolerance ${color.fourth}`}>
+				aria-label={`${bands.length}-band resistor with ${bands.map((band) => band.value).join(', ')}`}>
 				<defs>
 					<linearGradient id="bodyFill" x1="0" y1="0" x2="0" y2="1">
 						<stop offset="0%" stopColor={bodyLight} />
@@ -111,8 +102,11 @@ export default function ResistorGraphic(props: Props) {
 				/>
 
 				<g clipPath="url(#bodyClip)">
-					{BANDS.map((band) => {
-						const value = color[band.name]
+					{bands.map((band, index) => {
+						const value = band.value
+						const x = BODY_X + BAND_OFFSETS[bands.length][index]
+						const width =
+							band.name === 'tolerance' && bands.length > 4 ? 28 : 22
 						const { hex, sheen } = swatchFor(value)
 						const isTransparent = hex === 'transparent'
 
@@ -125,17 +119,17 @@ export default function ResistorGraphic(props: Props) {
 								{!isTransparent && (
 									<>
 										<rect
-											x={band.x}
+											x={x}
 											y={BODY_Y}
-											width={BAND_W}
+											width={width}
 											height={BODY_H}
 											fill={hex}
 										/>
 										{sheen && (
 											<rect
-												x={band.x}
+												x={x}
 												y={BODY_Y}
-												width={BAND_W}
+												width={width}
 												height={BODY_H}
 												fill={sheen}
 												opacity={0.45}
@@ -144,9 +138,9 @@ export default function ResistorGraphic(props: Props) {
 									</>
 								)}
 								<rect
-									x={band.x}
+									x={x}
 									y={BODY_Y}
-									width={BAND_W}
+									width={width}
 									height={BODY_H}
 									fill="transparent"
 								/>
