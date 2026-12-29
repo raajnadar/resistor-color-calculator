@@ -120,6 +120,7 @@ export default function ResistorCalculator() {
 					<Box
 						id="result"
 						aria-live="polite"
+						aria-atomic="true"
 						sx={{
 							mt: 1,
 							mb: 3.5,

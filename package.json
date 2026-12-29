@@ -18,6 +18,7 @@
 		"predeploy": "npm run lint && npm run tsc && npm run build",
 		"deploy": "gh-pages -d dist --repo https://github.com/raajnadar/resistor-color-calculator.git",
 		"lint": "eslint .",
+		"test": "node --test tests/resistor.test.mjs",
 		"tsc": "tsc --noEmit",
 		"typescript": "npm run tsc"
 	},
