@@ -1,5 +1,3 @@
-import React from 'react'
-
 import Box from '@mui/material/Box'
 import Container from '@mui/material/Container'
 import Grid from '@mui/material/Grid'
@@ -9,19 +7,9 @@ import Typography from '@mui/material/Typography'
 
 // Import component
 import AboutProject from './components/AboutProject'
-import FourBandResistor from './components/FourBandResistor'
+import ResistorCalculator from './components/ResistorCalculator'
 import BugReport from './components/BugReport'
 import Footer from './components/Footer'
-
-// Helper function
-import Calculator from './functions/Calculator'
-
-type Color = {
-	first: string
-	second: string
-	third: string
-	fourth: string
-}
 
 type Props = {
 	mode: 'light' | 'dark'
@@ -30,21 +18,6 @@ type Props = {
 
 export default function App(props: Props) {
 	const { mode, onToggleMode } = props
-
-	const [color, setColor] = React.useState<Color>({
-		first: 'Brown',
-		second: 'Black',
-		third: 'Red',
-		fourth: 'Gold'
-	})
-
-	// Derived directly from the selected colors — no effect needed
-	const resistor = Calculator(color)
-	const tolerance = Calculator(color, 'tolerance')
-
-	const handleSelect = (band: keyof Color, value: string) => {
-		setColor((current) => ({ ...current, [band]: value }))
-	}
 
 	return (
 		<Box
@@ -105,12 +78,7 @@ export default function App(props: Props) {
 				</Box>
 
 				<Grid container spacing={{ xs: 2, md: 3 }}>
-					<FourBandResistor
-						resistor={resistor}
-						color={color}
-						tolerance={tolerance}
-						onSelect={handleSelect}
-					/>
+					<ResistorCalculator />
 
 					<AboutProject />
 

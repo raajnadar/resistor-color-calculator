@@ -25,6 +25,7 @@ const Swatches: Record<string, Swatch> = {
 	White: { hex: '#f5f5f5', contrast: '#1a1a1a' },
 	Gold: { hex: '#c9a227', contrast: '#1a1a1a', sheen: '#f0d67a' },
 	Silver: { hex: '#a8a9ad', contrast: '#1a1a1a', sheen: '#e2e3e6' },
+	Pink: { hex: '#f195ba', contrast: '#1a1a1a' },
 	Transparent: { hex: 'transparent', contrast: 'currentColor' }
 }
 

@@ -16,19 +16,21 @@
  </a>
 </p>
 
-Do you find it difficult to read the value of a resistor? Let this web application do the work for you. Select the color bands, and the application shows the resistance and the tolerance. Please leave a star on this repository if this project helps you. **The application supports 4 band resistors only.**
+Do you find it difficult to read the value of a resistor? Let this web application do the work for you. Select the color bands, and the application shows the resistance and the tolerance. Please leave a star on this repository if this project helps you. **The application supports 4-, 5- and 6-band resistors.**
 
 ## Usage
 
 1. Open the [web page](https://raajnadar.github.io/resistor-color-calculator).
-2. Select the color of each band in the correct sequence.
-3. Read the resistance value and the tolerance.
+2. Choose 4, 5 or 6 bands, then select the colors from left to right.
+3. Read the resistance and tolerance. The sixth band also shows the temperature coefficient in ppm/K.
+
+For example, red, yellow, white, orange and brown give **249 kΩ ±1%**. A sixth red band adds **±50 ppm/K**. The five- and six-band modes use the colors in IEC 60062:2016, Table 1. Four-band mode keeps the original tolerance values and the option to leave the last band blank.
 
 The application also draws the resistor with the colors that you select. Use the button in the header to change between the dark theme and the light theme.
 
 ## Features
 
-- A calculation for 4 band resistors.
+- Two- or three-digit resistance values, including gold, silver and pink multipliers.
 - A drawn resistor that shows the selected color bands.
 - A dark theme and a light theme.
 - A responsive layout for a mobile device and a desktop.
@@ -50,6 +52,7 @@ npm install     # install the dependencies
 npm start       # start the development server
 npm run lint    # run ESLint
 npm run tsc     # run the TypeScript type check
+node --test tests/resistor.test.mjs  # check the band calculations
 npm run build   # build the production files into dist
 npm run preview # serve the production build
 ```

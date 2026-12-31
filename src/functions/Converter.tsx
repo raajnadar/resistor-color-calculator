@@ -12,7 +12,7 @@ export function ConverterParts(value: number): {
 		return { value: `${value / 1000000}`, prefix: 'M' }
 	}
 
-	if (value >= 1000000000 && value <= 99999999999) {
+	if (value >= 1000000000 && value <= 999999999999) {
 		return { value: `${value / 1000000000}`, prefix: 'G' }
 	}
 
