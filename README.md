@@ -24,7 +24,7 @@ Do you find it difficult to read the value of a resistor? Let this web applicati
 2. Choose 4, 5 or 6 bands, then select the colors from left to right.
 3. Read the resistance and tolerance. The sixth band also shows the temperature coefficient in ppm/K.
 
-For example, red, yellow, white, orange and brown give **249 kΩ ±1%**. A sixth red band adds **±50 ppm/K**. The five- and six-band modes use the colors in IEC 60062:2016, Table 1. Four-band mode keeps the original tolerance values and the option to leave the last band blank.
+For example, red, yellow, white, orange and brown give **249 kΩ ±1%**. A sixth red band adds **±50 ppm/K**. All modes use the colors in IEC 60062:2016, Table 1. In four-band mode, you can leave the last band blank for a tolerance of ±20%.
 
 The application also draws the resistor with the colors that you select. Use the button in the header to change between the dark theme and the light theme.
 
@@ -52,7 +52,7 @@ npm install     # install the dependencies
 npm start       # start the development server
 npm run lint    # run ESLint
 npm run tsc     # run the TypeScript type check
-node --test tests/resistor.test.mjs  # check the band calculations
+npm test        # check the band calculations
 npm run build   # build the production files into dist
 npm run preview # serve the production build
 ```

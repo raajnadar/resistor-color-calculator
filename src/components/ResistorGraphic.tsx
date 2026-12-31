@@ -4,7 +4,7 @@ import { useTheme } from '@mui/material/styles'
 import { swatchFor } from '../list/Swatches'
 
 type Props = {
-	bands: { name: string; value: string }[]
+	bands: { name: string; hint: string; value: string }[]
 	onBandClick: (name: string) => void
 }
 
@@ -43,7 +43,7 @@ export default function ResistorGraphic(props: Props) {
 			<svg
 				viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
 				role="img"
-				aria-label={`${bands.length}-band resistor with ${bands.map((band) => band.value).join(', ')}`}>
+				aria-label={`${bands.length}-band resistor: ${bands.map((band) => `${band.hint} ${band.value}`).join(', ')}`}>
 				<defs>
 					<linearGradient id="bodyFill" x1="0" y1="0" x2="0" y2="1">
 						<stop offset="0%" stopColor={bodyLight} />

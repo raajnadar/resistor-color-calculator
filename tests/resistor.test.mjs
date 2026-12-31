@@ -34,13 +34,18 @@ test('five and six bands use the same three digits, multiplier and tolerance', (
 	assert.deepEqual(six, { ...five, temperature: 50 })
 })
 
-test('precision tolerance colors keep their own values', () => {
+test('each mode uses the same tolerance values', () => {
 	for (const [tolerance, expected] of [
 		['Orange', 0.05],
 		['Yellow', 0.02],
-		['Gray', 0.01]
+		['Grey', 0.01]
 	]) {
-		assert.equal(calculate({ ...colors, tolerance }, 5).tolerance, expected)
+		for (const count of [4, 5, 6]) {
+			assert.equal(
+				calculate({ ...colors, tolerance }, count).tolerance,
+				expected
+			)
+		}
 	}
 })
 

@@ -21,7 +21,7 @@ const fractionalPowers: Record<string, number> = {
 }
 export const multipliers = [...Colors, ...Object.keys(fractionalPowers)]
 
-export const precisionTolerances: Record<string, number> = {
+export const tolerances: Record<string, number> = {
 	Brown: 1,
 	Red: 2,
 	Orange: 0.05,
@@ -29,10 +29,11 @@ export const precisionTolerances: Record<string, number> = {
 	Green: 0.5,
 	Blue: 0.25,
 	Violet: 0.1,
-	Gray: 0.01,
+	Grey: 0.01,
 	Gold: 5,
 	Silver: 10
 }
+const NO_BAND_TOLERANCE = 20
 
 // Temperature coefficient in parts per million per kelvin.
 export const temperatureCoefficients: Record<string, number> = {
@@ -60,10 +61,7 @@ export default function calculateResistance(
 		fractionalPowers[color.multiplier] ?? ColorIndex(color.multiplier)
 	// Parse one decimal number to avoid displaying 123 × 0.1 as 12.300000000000001.
 	const resistance = Number(`${digits}e${power}`)
-	const tolerance =
-		count === 4
-			? ColorIndex(color.tolerance, 'tolerance')
-			: precisionTolerances[color.tolerance]
+	const tolerance = tolerances[color.tolerance] ?? NO_BAND_TOLERANCE
 	const temperature =
 		count === 6 ? temperatureCoefficients[color.temperature] : undefined
 

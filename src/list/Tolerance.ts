@@ -6,7 +6,7 @@ const Tolerance = [
 	'Green',
 	'Blue',
 	'Violet',
-	'Gray',
+	'Grey',
 	'Gold',
 	'Silver',
 	'Transparent'

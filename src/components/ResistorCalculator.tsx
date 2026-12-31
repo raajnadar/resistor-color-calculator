@@ -16,7 +16,7 @@ import calculateResistance, {
 	type BandColors,
 	type BandCount,
 	multipliers,
-	precisionTolerances,
+	tolerances,
 	temperatureCoefficients
 } from '../functions/Calculator'
 import { ConverterParts } from '../functions/Converter'
@@ -43,7 +43,7 @@ function bandsFor(count: BandCount): Band[] {
 		{
 			name: 'tolerance',
 			hint: 'Tolerance',
-			options: count === 4 ? ToleranceList : Object.keys(precisionTolerances)
+			options: count === 4 ? ToleranceList : Object.keys(tolerances)
 		}
 	)
 	if (count === 6) {

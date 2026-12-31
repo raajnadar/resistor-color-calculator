@@ -19,9 +19,7 @@ const Swatches: Record<string, Swatch> = {
 	Green: { hex: '#2fa84f', contrast: '#ffffff' },
 	Blue: { hex: '#2c6fdb', contrast: '#ffffff' },
 	Violet: { hex: '#8b46d4', contrast: '#ffffff' },
-	// Both spellings appear across the two lists — keep them in sync here
 	Grey: { hex: '#9aa0a6', contrast: '#1a1a1a' },
-	Gray: { hex: '#9aa0a6', contrast: '#1a1a1a' },
 	White: { hex: '#f5f5f5', contrast: '#1a1a1a' },
 	Gold: { hex: '#c9a227', contrast: '#1a1a1a', sheen: '#f0d67a' },
 	Silver: { hex: '#a8a9ad', contrast: '#1a1a1a', sheen: '#e2e3e6' },
